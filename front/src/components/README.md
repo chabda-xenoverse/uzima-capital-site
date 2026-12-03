@@ -2,13 +2,13 @@
 
 Composants partagés entre plusieurs pages (header/nav, footer, boutons, cartes, etc.).
 
-- `Header/` — en-tête + navigation principale, sticky. Intégré pour l'instant
-  sur la page Home uniquement ; à reprendre sur les autres pages au fur et à
-  mesure de leur développement.
-- `Footer/` — pied de page (wordmark, tagline, nav repeat). Même statut : Home
-  uniquement pour l'instant.
+- `Header/` — en-tête + navigation principale, sticky. Intégré sur les 7 pages
+  (Home, Vision, Activities, Deployment, Presence, Investors, Contact).
+- `Footer/` — pied de page (wordmark, tagline, nav repeat). Même statut :
+  intégré partout.
 
-D'autres composants partagés (boutons, cartes, etc.) pourront être extraits ici
-plus tard si plusieurs pages en ont besoin — pour l'instant les boutons de la
-page Home vivent dans `src/pages/Home/Home.css` (`.btn`, `.btn--primary`,
-`.btn--secondary`).
+Les boutons (`.btn`, `.btn--primary`, `.btn--secondary`, ...) ne sont **pas**
+encore extraits ici : chaque page qui en a besoin les redéfinit localement
+dans son propre fichier CSS (petite duplication volontaire pour l'instant,
+le temps que le besoin de variantes se stabilise). Si ça devient répétitif,
+extraire un `components/Button/` partagé sera le prochain refactor naturel.

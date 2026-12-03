@@ -1,7 +1,18 @@
+import Header from "../../components/Header/Header.jsx";
+import Footer from "../../components/Footer/Footer.jsx";
+import ActivitiesIntro from "./ActivitiesIntro.jsx";
+import ActivityGrid from "./ActivityGrid.jsx";
+import "./Activities.css";
+
 export default function Activities() {
   return (
-    <main>
-      <h1>Activities — à construire</h1>
-    </main>
+    <>
+      <Header />
+      <main className="activities">
+        <ActivitiesIntro />
+        <ActivityGrid />
+      </main>
+      <Footer />
+    </>
   );
 }

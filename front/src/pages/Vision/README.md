@@ -15,5 +15,7 @@ Correspond à la section "01 Vision" du site actuel.
 
 ## À faire
 
-- [ ] Composant "Conviction" (texte + mise en page éditoriale)
-- [ ] Composant ValuesGrid (Excellence / Innovation / Impact)
+- [x] Composant "Conviction" (texte + mise en page éditoriale) — `Conviction.jsx`, grille asymétrique titre/texte, kicker vert, titre navy, label rouge "Notre conviction".
+- [x] Composant ValuesGrid (Excellence / Innovation / Impact) — `ValuesGrid.jsx`, cartes numérotées (01/02/03) avec séparateurs verticaux, titres en vert, numéros en jaune.
+- [ ] Relecture visuelle dans un navigateur une fois le build Node disponible (non testable dans cet environnement).
+- [ ] Revoir le texte éditorial de la conviction si le client souhaite des formulations différentes.

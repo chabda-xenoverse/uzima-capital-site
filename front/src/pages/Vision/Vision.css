@@ -1,0 +1,188 @@
+.vision {
+  overflow-x: hidden;
+  background: var(--color-paper);
+}
+
+/* ---------- Conviction ---------- */
+
+.conviction {
+  background: #fff;
+  padding: 160px 32px 100px;
+}
+
+.conviction__inner {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.conviction__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 28px;
+  color: var(--color-green);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.conviction__eyebrow-bar {
+  width: 28px;
+  height: 2px;
+  background: var(--color-green);
+}
+
+.conviction__grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.conviction__title {
+  margin: 0;
+  color: var(--color-navy);
+  font-size: clamp(2rem, 3.6vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+}
+
+.conviction__body {
+  padding-top: 8px;
+}
+
+.conviction__label {
+  margin: 0 0 18px;
+  color: var(--color-red);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.conviction__body p {
+  margin: 0 0 20px;
+  color: var(--color-ink);
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.conviction__body p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Values ---------- */
+
+.values {
+  background: var(--color-paper);
+  padding: 96px 32px 140px;
+  border-top: 1px solid var(--color-line);
+}
+
+.values__inner {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.values__title {
+  margin: 0 0 56px;
+  max-width: 640px;
+  color: var(--color-navy);
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.values__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+}
+
+.values__card {
+  padding: 4px 40px 4px 0;
+  border-left: 1px solid var(--color-line);
+  padding-left: 36px;
+}
+
+.values__card:first-child {
+  border-left: none;
+  padding-left: 0;
+}
+
+.values__index {
+  display: block;
+  margin-bottom: 20px;
+  color: var(--color-yellow);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.values__name {
+  display: block;
+  margin-bottom: 14px;
+  color: var(--color-green);
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.values__text {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+  .conviction {
+    padding: 128px 24px 80px;
+  }
+
+  .conviction__grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .values {
+    padding: 72px 24px 96px;
+  }
+
+  .values__grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .values__card {
+    border-left: none;
+    padding-left: 0;
+    padding-top: 28px;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .values__card:first-child {
+    padding-top: 0;
+    border-top: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .conviction {
+    padding: 112px 20px 64px;
+  }
+
+  .conviction__title {
+    font-size: clamp(1.8rem, 7vw, 2.3rem);
+  }
+
+  .values {
+    padding: 64px 20px 80px;
+  }
+}

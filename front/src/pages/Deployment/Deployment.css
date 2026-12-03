@@ -1,0 +1,259 @@
+.deployment {
+  overflow-x: hidden;
+  background: var(--color-paper);
+}
+
+/* ---------- Shared pill (status) ---------- */
+
+.pill {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pill--active {
+  background: var(--color-yellow);
+  color: var(--color-navy);
+}
+
+.pill--progress {
+  background: var(--color-blue-grey);
+  color: var(--color-navy);
+}
+
+.pill--upcoming {
+  background: transparent;
+  color: var(--color-muted);
+  border: 1px solid var(--color-grey);
+}
+
+/* ---------- Intro ---------- */
+
+.deployment-intro {
+  padding: 96px 32px 56px;
+}
+
+.deployment-intro__inner {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.deployment-intro__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 24px;
+  color: var(--color-navy);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.deployment-intro__eyebrow-bar {
+  width: 28px;
+  height: 2px;
+  background: var(--color-yellow);
+}
+
+.deployment-intro__title {
+  margin: 0 0 24px;
+  color: var(--color-navy);
+  font-size: clamp(2.1rem, 4.2vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.deployment-intro__text {
+  margin: 0;
+  max-width: 600px;
+  color: var(--color-muted);
+  font-size: 1.1rem;
+  line-height: 1.75;
+}
+
+/* ---------- Rollout timeline ---------- */
+
+.rollout {
+  padding: 32px 32px 96px;
+}
+
+.rollout__inner {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.rollout__title {
+  margin: 0 0 48px;
+  color: var(--color-navy);
+  font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+  font-weight: 800;
+}
+
+.rollout__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rollout__item {
+  position: relative;
+  display: flex;
+  gap: 28px;
+}
+
+.rollout__marker-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+.rollout__marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--color-navy);
+  color: var(--color-navy);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  box-shadow: 0 8px 20px -10px rgba(0, 32, 96, 0.3);
+}
+
+.rollout__line {
+  flex: 1 1 auto;
+  width: 2px;
+  min-height: 24px;
+  margin: 8px 0;
+  background: var(--color-line);
+}
+
+.rollout__item:last-child .rollout__line {
+  display: none;
+}
+
+.rollout__content {
+  flex: 1 1 auto;
+  padding-bottom: 48px;
+}
+
+.rollout__item:last-child .rollout__content {
+  padding-bottom: 0;
+}
+
+.rollout__step-title {
+  margin: 0 0 10px;
+  color: var(--color-ink);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.rollout__step-desc {
+  margin: 0;
+  max-width: 540px;
+  color: var(--color-muted);
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+/* ---------- Installation note ---------- */
+
+.install-note {
+  padding: 0 32px 100px;
+}
+
+.install-note__card {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  background: var(--color-blue-grey);
+  border-radius: 20px;
+  padding: 32px 36px;
+}
+
+.install-note__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-navy);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 800;
+  font-style: italic;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.install-note__body {
+  flex: 1 1 auto;
+}
+
+.install-note__title {
+  margin: 0 0 8px;
+  color: var(--color-navy);
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.install-note__text {
+  margin: 0;
+  color: var(--color-navy);
+  opacity: 0.85;
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 640px) {
+  .deployment-intro {
+    padding: 80px 20px 48px;
+  }
+
+  .rollout {
+    padding: 24px 20px 72px;
+  }
+
+  .rollout__item {
+    gap: 18px;
+  }
+
+  .rollout__marker {
+    width: 44px;
+    height: 44px;
+    font-size: 0.88rem;
+  }
+
+  .rollout__content {
+    padding-bottom: 36px;
+  }
+
+  .install-note {
+    padding: 0 20px 72px;
+  }
+
+  .install-note__card {
+    flex-direction: column;
+    padding: 28px 24px;
+    border-radius: 16px;
+  }
+}

@@ -18,5 +18,6 @@ Chaque activité a un lien/flèche vers plus de détail sur le site actuel (à c
 
 ## À faire
 
-- [ ] Composant ActivityCard / ActivityRow (numéro, titre, description)
-- [ ] Décider si chaque activité devient une sous-page dédiée plus tard
+- [x] Composant ActivityCard / ActivityRow (numéro, titre, description) — voir `ActivityGrid.jsx` (grille responsive de 4 cartes numérotées 01–04, hover state, fond `--color-navy` conservé)
+- [x] Intro de section (`ActivitiesIntro.jsx`) avec eyebrow « Nos métiers » et titre fort
+- [ ] Décider si chaque activité devient une sous-page dédiée plus tard — pour l'instant la flèche de chaque carte est purement décorative (pas de lien réel, aucune route `/activities/...` n'existe encore)

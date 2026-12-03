@@ -7,6 +7,7 @@ const NAV_LINKS = [
   { to: "/deployment", label: "Déploiement" },
   { to: "/presence", label: "Présence" },
   { to: "/investors", label: "Investisseurs" },
+  { to: "/contact", label: "Contact" },
 ];
 
 export default function Footer() {

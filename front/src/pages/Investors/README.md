@@ -15,5 +15,6 @@ Correspond à la section "Investisseurs & partenaires" du site actuel. Aussi acc
 
 ## À faire
 
-- [ ] Composant InvestorPitch (texte + CTA)
-- [ ] Prévoir intégration future d'un formulaire ou d'un lien de contact direct
+- [x] Composant InvestorPitch (texte + CTA) — `InvestorPitch.jsx`, rendu via `Investors.jsx`
+- [x] CTA honnête pour la phase pré-lancement : bouton "Contacter l'équipe" vers `/contact` + note explicite que les coordonnées et documents dédiés arrivent au lancement officiel (aucun engagement de soumission de formulaire fonctionnel pour l'instant)
+- [ ] Revoir le lien CTA une fois la page Contact réellement construite (actuellement un placeholder "à construire" ailleurs dans le repo) et une fois une adresse e-mail investisseurs officielle confirmée par le client (envisager un lien `mailto:` en complément)
