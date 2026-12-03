@@ -64,14 +64,12 @@ npm run dev
 
 Voir le README de chaque page dans `front/src/pages/<Page>/README.md` pour le détail du contenu prévu.
 
-## Déploiement (Vercel)
+## Déploiement (GitHub Pages — automatique)
 
-Le repo GitHub reste privé ; le déploiement se fait via Vercel (connexion du repo à faire une seule fois, manuellement, depuis le compte Vercel du client — étape qui nécessite une authentification dans un navigateur, donc pas automatisable depuis un agent) :
+Le repo est **public** (nécessaire pour GitHub Pages gratuit) et le déploiement est entièrement automatisé via GitHub Actions : chaque push sur `main` déclenche `.github/workflows/deploy.yml`, qui build l'app React (dans `front/`) et la publie sur GitHub Pages. Aucune action manuelle requise une fois le repo poussé.
 
-1. Sur [vercel.com](https://vercel.com) → **Add New → Project**.
-2. Importer le repo GitHub `chabda-xenoverse/uzima-capital-site`.
-3. **Root Directory** : `front` (le code React n'est pas à la racine du repo).
-4. Framework preset : **Vite** (auto-détecté). Build command : `npm run build`. Output directory : `dist`.
-5. Déployer. Chaque push sur `main` redéploiera automatiquement ensuite.
+URL du site : **https://chabda-xenoverse.github.io/uzima-capital-site/**
 
-`front/vercel.json` contient déjà la règle de rewrite SPA nécessaire pour que les routes React Router (`/vision`, `/activities`, etc.) fonctionnent aussi en rechargement direct / lien partagé.
+Détails techniques :
+- `front/vite.config.js` fixe `base: "/uzima-capital-site/"` en CI (Pages sert le site sous ce sous-chemin, pas à la racine du domaine).
+- Le workflow copie `index.html` vers `404.html` après le build, pour que les routes React Router (`/vision`, `/activities`, etc.) fonctionnent aussi en rechargement direct.
