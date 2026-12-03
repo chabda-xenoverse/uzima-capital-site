@@ -1,0 +1,32 @@
+/*
+  Charte graphique reprise de www.uzimacapital.com (assets/styles.css).
+  Ne pas introduire de nouvelles couleurs hors de cette palette sans validation.
+*/
+:root {
+  --color-navy: #002060;
+  --color-red: #960000;
+  --color-yellow: #dca600;
+  --color-brown: #965b00;
+  --color-green: #385623;
+  --color-grey: #d9d9d9;
+  --color-blue-grey: #b5c1da;
+  --color-ink: #222524;
+  --color-muted: #6d736f;
+  --color-paper: #f7f8f6;
+  --color-line: #dfe3df;
+
+  --font-main: "Open Sans", Arial, sans-serif;
+  --font-rtl: "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-main);
+  -webkit-font-smoothing: antialiased;
+}
