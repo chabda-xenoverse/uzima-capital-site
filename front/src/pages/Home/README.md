@@ -21,7 +21,22 @@ Page d'accueil. Reprend le contenu du hero + bandeau de statut + metrics clés d
 
 ## À faire
 
-- [ ] Composant Hero
-- [ ] Composant StatusCard / carte de phase
-- [ ] Composant Metrics (chiffres clés)
-- [ ] Intégrer header/nav + footer communs (voir `src/components/`)
+- [x] Composant Hero (`Hero.jsx`)
+- [x] Composant StatusCard / carte de phase (`StatusPhases.jsx`)
+- [x] Composant Metrics / chiffres clés (`Metrics.jsx`)
+- [x] Intégrer header/nav + footer communs (`src/components/Header`, `src/components/Footer`)
+- [ ] Les autres pages (Vision, Activités, Déploiement, Présence, Investisseurs,
+      Contact) n'utilisent pas encore `Header`/`Footer` — à faire page par page.
+- [ ] Le lien "Notre installation" pointe vers `/deployment` (pas d'ancre dédiée
+      à l'installation sur cette page) — à revoir si une ancre spécifique est
+      souhaitée une fois la page Déploiement développée.
+- [ ] Vérifier visuellement dans un vrai navigateur une fois Node installé
+      (non testable ici : pas de `npm install` / `npm run dev` disponibles sur
+      cette machine) — en particulier le chevauchement hero/carte de statut
+      sur mobile et les tailles de police `clamp()`.
+- [ ] Revue contrôleur : `.metrics` avait un `padding-top` de 180/220/240px qui
+      s'ajoutait intégralement en vide blanc *après* la carte de statut (le
+      chevauchement hero/carte est géré uniquement par le `margin-top` négatif
+      de `.status`, qui ne réserve aucun espace supplémentaire avant
+      `.metrics`). Réduit à 100/80/64px — à confirmer visuellement une fois un
+      navigateur disponible.
