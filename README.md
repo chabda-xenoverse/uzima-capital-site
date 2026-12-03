@@ -63,3 +63,15 @@ npm run dev
 ## Pages
 
 Voir le README de chaque page dans `front/src/pages/<Page>/README.md` pour le détail du contenu prévu.
+
+## Déploiement (Vercel)
+
+Le repo GitHub reste privé ; le déploiement se fait via Vercel (connexion du repo à faire une seule fois, manuellement, depuis le compte Vercel du client — étape qui nécessite une authentification dans un navigateur, donc pas automatisable depuis un agent) :
+
+1. Sur [vercel.com](https://vercel.com) → **Add New → Project**.
+2. Importer le repo GitHub `chabda-xenoverse/uzima-capital-site`.
+3. **Root Directory** : `front` (le code React n'est pas à la racine du repo).
+4. Framework preset : **Vite** (auto-détecté). Build command : `npm run build`. Output directory : `dist`.
+5. Déployer. Chaque push sur `main` redéploiera automatiquement ensuite.
+
+`front/vercel.json` contient déjà la règle de rewrite SPA nécessaire pour que les routes React Router (`/vision`, `/activities`, etc.) fonctionnent aussi en rechargement direct / lien partagé.
