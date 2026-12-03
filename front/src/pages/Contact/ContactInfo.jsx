@@ -1,3 +1,5 @@
+import Reveal from "../../components/Reveal/Reveal.jsx";
+
 const CHANNELS = [
   {
     label: "Investisseurs",
@@ -18,27 +20,42 @@ const CHANNELS = [
 export default function ContactInfo() {
   return (
     <div className="contact-info">
-      <p className="contact-info__eyebrow">
+      <Reveal as="p" variant="up" className="contact-info__eyebrow">
         <span className="contact-info__eyebrow-bar" aria-hidden="true" />
         Siège
-      </p>
+      </Reveal>
 
-      <h2 className="contact-info__city">Abidjan, Côte d'Ivoire</h2>
-      <p className="contact-info__status">Siège en cours d'installation.</p>
-      <p className="contact-info__note">
+      <Reveal as="h2" variant="up" delay={80} className="contact-info__city">
+        Abidjan, Côte d'Ivoire
+      </Reveal>
+      <Reveal
+        as="p"
+        variant="up"
+        delay={120}
+        className="contact-info__status"
+      >
+        Siège en cours d'installation.
+      </Reveal>
+      <Reveal as="p" variant="up" delay={160} className="contact-info__note">
         L'adresse et les coordonnées complètes seront publiées au lancement
         officiel du groupe. En attendant, utilisez le formulaire ci-contre
         pour nous contacter.
-      </p>
+      </Reveal>
 
       <ul className="contact-info__channels">
-        {CHANNELS.map((channel) => (
-          <li key={channel.label} className="contact-info__channel">
+        {CHANNELS.map((channel, index) => (
+          <Reveal
+            as="li"
+            key={channel.label}
+            variant="up"
+            delay={index * 90}
+            className="contact-info__channel"
+          >
             <span className="contact-info__channel-label">
               {channel.label}
             </span>
             <p className="contact-info__channel-text">{channel.text}</p>
-          </li>
+          </Reveal>
         ))}
       </ul>
     </div>

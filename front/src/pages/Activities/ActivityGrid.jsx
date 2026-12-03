@@ -1,3 +1,5 @@
+import Reveal from "../../components/Reveal/Reveal.jsx";
+
 const ACTIVITIES = [
   {
     title: "Transaction Advisory",
@@ -26,16 +28,18 @@ export default function ActivityGrid() {
     <section className="activity-grid-section" aria-label="Nos quatre métiers">
       <ul className="activity-grid">
         {ACTIVITIES.map((activity, index) => (
-          <li key={activity.title} className="activity-card">
-            <span className="activity-card__number" aria-hidden="true">
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            <h2 className="activity-card__title">{activity.title}</h2>
-            <p className="activity-card__description">{activity.description}</p>
-            <span className="activity-card__arrow" aria-hidden="true">
-              →
-            </span>
-          </li>
+          <Reveal as="li" key={activity.title} variant="up" delay={index * 100}>
+            <div className="activity-card">
+              <span className="activity-card__number" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <h2 className="activity-card__title">{activity.title}</h2>
+              <p className="activity-card__description">{activity.description}</p>
+              <span className="activity-card__arrow" aria-hidden="true">
+                →
+              </span>
+            </div>
+          </Reveal>
         ))}
       </ul>
     </section>

@@ -1,7 +1,9 @@
+import Reveal from "../../components/Reveal/Reveal.jsx";
+
 export default function InstallationNote() {
   return (
     <section className="install-note" aria-labelledby="install-note-title">
-      <div className="install-note__card">
+      <Reveal as="div" variant="up" className="install-note__card">
         <span className="install-note__icon" aria-hidden="true">
           i
         </span>
@@ -16,7 +18,7 @@ export default function InstallationNote() {
             seront atteints.
           </p>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

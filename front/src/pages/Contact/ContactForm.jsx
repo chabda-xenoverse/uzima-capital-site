@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Reveal from "../../components/Reveal/Reveal.jsx";
 
 const INITIAL_FORM = {
   name: "",
@@ -10,6 +11,15 @@ const INITIAL_FORM = {
 export default function ContactForm() {
   const [form, setForm] = useState(INITIAL_FORM);
   const [submitted, setSubmitted] = useState(false);
+  // Drives the confirmation panel's entrance animation. It starts false so
+  // the panel mounts in its hidden/offset state, then flips to true a frame
+  // later so the CSS transition actually plays — the same "mount hidden,
+  // then reveal" technique as the scroll-driven <Reveal> component, just
+  // state-triggered instead of IntersectionObserver-triggered. Reuses
+  // Reveal's own CSS classes (reveal / reveal--scale / is-visible) so the
+  // "popup" fades + scales in with the same visual language as the rest of
+  // the page's scroll animations.
+  const [confirmationVisible, setConfirmationVisible] = useState(false);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -27,9 +37,24 @@ export default function ContactForm() {
     setSubmitted(true);
   };
 
+  useEffect(() => {
+    if (!submitted) {
+      setConfirmationVisible(false);
+      return undefined;
+    }
+    const frame = requestAnimationFrame(() => setConfirmationVisible(true));
+    return () => cancelAnimationFrame(frame);
+  }, [submitted]);
+
   if (submitted) {
     return (
-      <div className="contact-form contact-form--confirmation" role="status">
+      <div
+        className={
+          "contact-form contact-form--confirmation reveal reveal--scale" +
+          (confirmationVisible ? " is-visible" : "")
+        }
+        role="status"
+      >
         <h3 className="contact-form__confirmation-title">
           Message bien reçu
         </h3>
@@ -54,7 +79,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form className="contact-form" onSubmit={handleSubmit}>
+    <Reveal as="form" variant="up" className="contact-form" onSubmit={handleSubmit}>
       <div className="contact-form__row">
         <label className="contact-form__field">
           <span className="contact-form__label">Nom</span>
@@ -111,6 +136,6 @@ export default function ContactForm() {
         Formulaire non relié à une messagerie active — réponse via les
         canaux officiels communiqués au lancement.
       </p>
-    </form>
+    </Reveal>
   );
 }

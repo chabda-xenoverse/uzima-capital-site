@@ -1,3 +1,5 @@
+import Reveal from "../../components/Reveal/Reveal.jsx";
+
 const STEPS = [
   {
     number: "01",
@@ -37,13 +39,19 @@ export default function RolloutTimeline() {
   return (
     <section className="rollout" aria-labelledby="rollout-title">
       <div className="rollout__inner">
-        <h2 id="rollout-title" className="rollout__title">
+        <Reveal as="h2" variant="up" id="rollout-title" className="rollout__title">
           Quatre étapes d'installation
-        </h2>
+        </Reveal>
 
         <ol className="rollout__list">
-          {STEPS.map((step) => (
-            <li key={step.number} className="rollout__item">
+          {STEPS.map((step, index) => (
+            <Reveal
+              as="li"
+              key={step.number}
+              variant="up"
+              delay={index * 110}
+              className="rollout__item"
+            >
               <div className="rollout__marker-col">
                 <span className="rollout__marker">{step.number}</span>
                 <span className="rollout__line" aria-hidden="true" />
@@ -56,7 +64,7 @@ export default function RolloutTimeline() {
                 <h3 className="rollout__step-title">{step.title}</h3>
                 <p className="rollout__step-desc">{step.description}</p>
               </div>
-            </li>
+            </Reveal>
           ))}
         </ol>
       </div>

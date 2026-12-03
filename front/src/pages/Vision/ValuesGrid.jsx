@@ -1,3 +1,5 @@
+import Reveal from "../../components/Reveal/Reveal.jsx";
+
 const VALUES = [
   {
     index: "01",
@@ -23,17 +25,23 @@ export default function ValuesGrid() {
   return (
     <section className="values" aria-labelledby="values-title">
       <div className="values__inner">
-        <h2 id="values-title" className="values__title">
+        <Reveal as="h2" id="values-title" variant="up" className="values__title">
           Les valeurs qui structurent notre action
-        </h2>
+        </Reveal>
 
         <ol className="values__grid">
-          {VALUES.map((value) => (
-            <li key={value.name} className="values__card">
+          {VALUES.map((value, index) => (
+            <Reveal
+              as="li"
+              key={value.name}
+              variant="up"
+              delay={index * 90}
+              className="values__card"
+            >
               <span className="values__index">{value.index}</span>
               <span className="values__name">{value.name}</span>
               <p className="values__text">{value.text}</p>
-            </li>
+            </Reveal>
           ))}
         </ol>
       </div>

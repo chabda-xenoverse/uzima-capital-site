@@ -1,3 +1,5 @@
+import Reveal from "../../components/Reveal/Reveal.jsx";
+
 const PHASES = [
   {
     title: "Structuration du groupe",
@@ -19,7 +21,7 @@ const PHASES = [
 export default function StatusPhases() {
   return (
     <section className="status" aria-labelledby="status-title">
-      <div className="status__card">
+      <Reveal as="div" variant="scale" className="status__card">
         <div className="status__header">
           <h2 id="status-title" className="status__title">
             Installation et déploiement en cours
@@ -30,18 +32,24 @@ export default function StatusPhases() {
         </div>
 
         <ol className="status__phases">
-          {PHASES.map((phase) => (
-            <li key={phase.title} className="status__phase">
+          {PHASES.map((phase, index) => (
+            <Reveal
+              as="li"
+              key={phase.title}
+              variant="up"
+              delay={index * 90}
+              className="status__phase"
+            >
               <span
                 className={"status__pill status__pill--" + phase.tone}
               >
                 {phase.status}
               </span>
               <span className="status__phase-title">{phase.title}</span>
-            </li>
+            </Reveal>
           ))}
         </ol>
-      </div>
+      </Reveal>
     </section>
   );
 }

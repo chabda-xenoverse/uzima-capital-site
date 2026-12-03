@@ -1,3 +1,5 @@
+import Reveal from "../../components/Reveal/Reveal.jsx";
+
 const LOCATIONS = [
   {
     id: "siege",
@@ -32,35 +34,41 @@ export default function LocationGrid() {
   return (
     <section className="location-grid" aria-label="Implantations">
       <div className="location-grid__inner">
-        {LOCATIONS.map((location) => (
-          <article
+        {LOCATIONS.map((location, index) => (
+          <Reveal
+            as="div"
             key={location.id}
-            className={
-              "location-card" +
-              (location.featured ? " location-card--featured" : "")
-            }
+            variant="up"
+            delay={index * 90}
           >
-            <p className="location-card__kicker">{location.kicker}</p>
-            <h2 className="location-card__place">{location.place}</h2>
-            <span
+            <article
               className={
-                "location-card__status" +
-                (location.featured ? " location-card__status--accent" : "")
+                "location-card" +
+                (location.featured ? " location-card--featured" : "")
               }
             >
-              {location.status}
-            </span>
-            <p className="location-card__description">
-              {location.description}
-            </p>
-          </article>
+              <p className="location-card__kicker">{location.kicker}</p>
+              <h2 className="location-card__place">{location.place}</h2>
+              <span
+                className={
+                  "location-card__status" +
+                  (location.featured ? " location-card__status--accent" : "")
+                }
+              >
+                {location.status}
+              </span>
+              <p className="location-card__description">
+                {location.description}
+              </p>
+            </article>
+          </Reveal>
         ))}
       </div>
 
-      <p className="location-grid__note">
+      <Reveal as="p" variant="fade" className="location-grid__note">
         Une carte interactive du continent est envisagée pour une prochaine
         version de ce site.
-      </p>
+      </Reveal>
     </section>
   );
 }
