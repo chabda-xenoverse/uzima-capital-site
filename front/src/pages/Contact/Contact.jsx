@@ -3,9 +3,14 @@ import Footer from "../../components/Footer/Footer.jsx";
 import Reveal from "../../components/Reveal/Reveal.jsx";
 import ContactInfo from "./ContactInfo.jsx";
 import ContactForm from "./ContactForm.jsx";
+import { useLang } from "../../i18n/LangContext.jsx";
+import { CONTACT_CONTENT } from "./content.js";
 import "./Contact.css";
 
 export default function Contact() {
+  const lang = useLang();
+  const t = CONTACT_CONTENT[lang];
+
   return (
     <>
       <Header />
@@ -14,7 +19,7 @@ export default function Contact() {
           <div className="contact-intro__inner">
             <Reveal as="p" variant="up" className="contact-intro__eyebrow">
               <span className="contact-intro__eyebrow-bar" aria-hidden="true" />
-              Contact
+              {t.intro.eyebrow}
             </Reveal>
 
             <Reveal
@@ -23,7 +28,7 @@ export default function Contact() {
               delay={80}
               className="contact-intro__title"
             >
-              Nous contacter
+              {t.intro.title}
             </Reveal>
 
             <Reveal
@@ -32,19 +37,15 @@ export default function Contact() {
               delay={160}
               className="contact-intro__text"
             >
-              Uzima Capital Holdings est un groupe d'investissement
-              panafricain en phase d'installation institutionnelle. Avant
-              notre lancement officiel, cette page permet d'entrer en
-              relation avec le groupe — nous traitons chaque message avec la
-              même rigueur que celle qui guide notre déploiement.
+              {t.intro.text}
             </Reveal>
           </div>
         </section>
 
         <section className="contact-main">
           <div className="contact-main__inner">
-            <ContactInfo />
-            <ContactForm />
+            <ContactInfo content={t.info} />
+            <ContactForm content={t.form} />
           </div>
         </section>
       </main>

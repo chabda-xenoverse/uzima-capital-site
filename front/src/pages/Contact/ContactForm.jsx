@@ -8,7 +8,7 @@ const INITIAL_FORM = {
   message: "",
 };
 
-export default function ContactForm() {
+export default function ContactForm({ content }) {
   const [form, setForm] = useState(INITIAL_FORM);
   const [submitted, setSubmitted] = useState(false);
   // Drives the confirmation panel's entrance animation. It starts false so
@@ -47,6 +47,12 @@ export default function ContactForm() {
   }, [submitted]);
 
   if (submitted) {
+    const greetingName = form.name || content.confirmation.fallbackName;
+    const greeting = content.confirmation.greeting.replace(
+      "{name}",
+      greetingName
+    );
+
     return (
       <div
         className={
@@ -56,13 +62,10 @@ export default function ContactForm() {
         role="status"
       >
         <h3 className="contact-form__confirmation-title">
-          Message bien reçu
+          {content.confirmation.title}
         </h3>
         <p className="contact-form__confirmation-text">
-          Merci, {form.name || "cher contact"}. Votre message a été
-          enregistré. Le formulaire n'est pas encore relié à une messagerie
-          active&nbsp;: en phase de pré-lancement, notre équipe vous
-          répondra via les canaux communiqués ultérieurement.
+          {greeting} {content.confirmation.text}
         </p>
         <button
           type="button"
@@ -72,7 +75,7 @@ export default function ContactForm() {
             setSubmitted(false);
           }}
         >
-          Envoyer un autre message
+          {content.confirmation.resend}
         </button>
       </div>
     );
@@ -82,7 +85,7 @@ export default function ContactForm() {
     <Reveal as="form" variant="up" className="contact-form" onSubmit={handleSubmit}>
       <div className="contact-form__row">
         <label className="contact-form__field">
-          <span className="contact-form__label">Nom</span>
+          <span className="contact-form__label">{content.fields.name}</span>
           <input
             type="text"
             name="name"
@@ -94,7 +97,7 @@ export default function ContactForm() {
         </label>
 
         <label className="contact-form__field">
-          <span className="contact-form__label">Email</span>
+          <span className="contact-form__label">{content.fields.email}</span>
           <input
             type="email"
             name="email"
@@ -107,7 +110,9 @@ export default function ContactForm() {
       </div>
 
       <label className="contact-form__field">
-        <span className="contact-form__label">Organisation</span>
+        <span className="contact-form__label">
+          {content.fields.organisation}
+        </span>
         <input
           type="text"
           name="organisation"
@@ -118,7 +123,7 @@ export default function ContactForm() {
       </label>
 
       <label className="contact-form__field">
-        <span className="contact-form__label">Message</span>
+        <span className="contact-form__label">{content.fields.message}</span>
         <textarea
           name="message"
           value={form.message}
@@ -129,13 +134,10 @@ export default function ContactForm() {
       </label>
 
       <button type="submit" className="btn btn--primary contact-form__submit">
-        Envoyer le message
+        {content.submit}
       </button>
 
-      <p className="contact-form__disclaimer">
-        Formulaire non relié à une messagerie active — réponse via les
-        canaux officiels communiqués au lancement.
-      </p>
+      <p className="contact-form__disclaimer">{content.disclaimer}</p>
     </Reveal>
   );
 }

@@ -186,13 +186,13 @@
 }
 
 .status__phase {
-  padding-left: 28px;
-  border-left: 1px solid var(--color-line);
+  padding-inline-start: 28px;
+  border-inline-start: 1px solid var(--color-line);
 }
 
 .status__phase:first-child {
-  padding-left: 0;
-  border-left: none;
+  padding-inline-start: 0;
+  border-inline-start: none;
 }
 
 .status__pill {
@@ -240,12 +240,12 @@
 
 .metrics__item {
   padding: 0 28px;
-  border-left: 1px solid var(--color-line);
+  border-inline-start: 1px solid var(--color-line);
   text-align: center;
 }
 
 .metrics__item:first-child {
-  border-left: none;
+  border-inline-start: none;
 }
 
 .metrics__value {
@@ -294,9 +294,9 @@
   }
 
   .status__phase {
-    padding-left: 0;
+    padding-inline-start: 0;
     padding-top: 20px;
-    border-left: none;
+    border-inline-start: none;
     border-top: 1px solid var(--color-line);
   }
 
@@ -315,7 +315,7 @@
   }
 
   .metrics__item:nth-child(2n + 1) {
-    border-left: none;
+    border-inline-start: none;
   }
 
   .metrics__item:nth-child(-n + 2) {
@@ -357,7 +357,7 @@
   }
 
   .metrics__item {
-    border-left: none !important;
+    border-inline-start: none !important;
     border-bottom: 1px solid var(--color-line);
     padding: 28px 0;
   }

@@ -1,38 +1,18 @@
 import Reveal from "../../components/Reveal/Reveal.jsx";
 
-const PHASES = [
-  {
-    title: "Structuration du groupe",
-    status: "En cours",
-    tone: "active",
-  },
-  {
-    title: "Installation du siège à Abidjan",
-    status: "Déploiement progressif",
-    tone: "progress",
-  },
-  {
-    title: "Formation des équipes",
-    status: "En cours",
-    tone: "active",
-  },
-];
-
-export default function StatusPhases() {
+export default function StatusPhases({ content }) {
   return (
     <section className="status" aria-labelledby="status-title">
       <Reveal as="div" variant="scale" className="status__card">
         <div className="status__header">
           <h2 id="status-title" className="status__title">
-            Installation et déploiement en cours
+            {content.title}
           </h2>
-          <p className="status__note">
-            Siège social en cours d'installation à Abidjan, Côte d'Ivoire.
-          </p>
+          <p className="status__note">{content.note}</p>
         </div>
 
         <ol className="status__phases">
-          {PHASES.map((phase, index) => (
+          {content.phases.map((phase, index) => (
             <Reveal
               as="li"
               key={phase.title}

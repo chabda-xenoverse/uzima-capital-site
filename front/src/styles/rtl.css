@@ -1,0 +1,16 @@
+/*
+  Overrides globales pour l'arabe (RTL). La plupart des espacements du site
+  utilisent déjà des propriétés logiques (padding-inline-start,
+  border-inline-start, etc.) qui s'inversent automatiquement avec
+  `dir="rtl"` — ce fichier ne couvre que ce que ces propriétés ne peuvent
+  pas résoudre seules : la police et les icônes directionnelles.
+  [dir="rtl"] est posé sur <html> par LangLayout (front/src/i18n/LangContext.jsx).
+*/
+[dir="rtl"] body {
+  font-family: var(--font-rtl);
+}
+
+/* Flèche "→" des cartes Activités : doit pointer vers le sens de lecture. */
+[dir="rtl"] .activity-card__arrow {
+  transform: scaleX(-1);
+}

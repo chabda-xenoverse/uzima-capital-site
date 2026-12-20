@@ -1,20 +1,17 @@
 import { Link } from "react-router-dom";
 import Reveal from "../../components/Reveal/Reveal.jsx";
+import { useLang } from "../../i18n/LangContext.jsx";
+import { localePath } from "../../i18n/localePath.js";
 
-const AUDIENCES = [
-  "Investisseurs institutionnels",
-  "Family offices",
-  "Fonds d'investissement",
-  "Partenaires stratégiques",
-];
+export default function InvestorPitch({ content }) {
+  const lang = useLang();
 
-export default function InvestorPitch() {
   return (
     <section className="investors-pitch">
       <div className="investors-pitch__inner">
         <Reveal as="p" variant="up" className="investors-pitch__eyebrow">
           <span className="investors-pitch__eyebrow-bar" aria-hidden="true" />
-          Relations investisseurs
+          {content.eyebrow}
         </Reveal>
 
         <Reveal
@@ -23,8 +20,7 @@ export default function InvestorPitch() {
           delay={80}
           className="investors-pitch__title"
         >
-          Construire des relations de confiance avec les investisseurs qui
-          partagent notre ambition panafricaine
+          {content.title}
         </Reveal>
 
         <Reveal
@@ -33,11 +29,7 @@ export default function InvestorPitch() {
           delay={160}
           className="investors-pitch__lead"
         >
-          Uzima Capital Holdings engage un dialogue structuré et de long terme
-          avec les investisseurs institutionnels, family offices, fonds
-          d'investissement et partenaires stratégiques qui souhaitent
-          accompagner la structuration des infrastructures économiques
-          africaines.
+          {content.lead}
         </Reveal>
 
         <Reveal
@@ -46,7 +38,7 @@ export default function InvestorPitch() {
           delay={240}
           className="investors-pitch__audiences"
         >
-          {AUDIENCES.map((item) => (
+          {content.audiences.map((item) => (
             <li key={item} className="investors-pitch__audience">
               {item}
             </li>
@@ -59,8 +51,8 @@ export default function InvestorPitch() {
           delay={320}
           className="investors-pitch__actions"
         >
-          <Link to="/contact" className="btn btn--on-dark">
-            Contacter l'équipe
+          <Link to={localePath(lang, "/contact")} className="btn btn--on-dark">
+            {content.cta}
           </Link>
         </Reveal>
 
@@ -70,11 +62,7 @@ export default function InvestorPitch() {
           delay={400}
           className="investors-pitch__note"
         >
-          Les coordonnées dédiées de l'équipe Relations Investisseurs, ainsi
-          que la documentation institutionnelle (présentation du groupe,
-          structuration, rapports), seront mises à disposition lors du
-          lancement officiel d'Uzima Capital Holdings. D'ici là, notre équipe
-          reste joignable via la page Contact.
+          {content.note}
         </Reveal>
       </div>
     </section>

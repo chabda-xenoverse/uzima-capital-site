@@ -1,50 +1,15 @@
 import Reveal from "../../components/Reveal/Reveal.jsx";
 
-const STEPS = [
-  {
-    number: "01",
-    title: "Structuration du groupe",
-    description:
-      "Mise en place de la gouvernance, des plateformes légales et financières qui encadrent l'ensemble des activités du groupe.",
-    status: "En cours",
-    tone: "active",
-  },
-  {
-    number: "02",
-    title: "Installation du siège à Abidjan",
-    description:
-      "Implantation du siège social à Abidjan, Côte d'Ivoire, pilier logistique et institutionnel du groupe en Afrique de l'Ouest.",
-    status: "Déploiement progressif",
-    tone: "progress",
-  },
-  {
-    number: "03",
-    title: "Formation des équipes",
-    description:
-      "Recrutement et formation des équipes selon les standards d'excellence et de rigueur attendus d'un groupe d'investissement panafricain.",
-    status: "En cours",
-    tone: "active",
-  },
-  {
-    number: "04",
-    title: "Expansion internationale",
-    description:
-      "Étape suivante de la feuille de route : extension des activités du groupe vers de nouveaux marchés panafricains.",
-    status: "À venir",
-    tone: "upcoming",
-  },
-];
-
-export default function RolloutTimeline() {
+export default function RolloutTimeline({ content }) {
   return (
     <section className="rollout" aria-labelledby="rollout-title">
       <div className="rollout__inner">
         <Reveal as="h2" variant="up" id="rollout-title" className="rollout__title">
-          Quatre étapes d'installation
+          {content.title}
         </Reveal>
 
         <ol className="rollout__list">
-          {STEPS.map((step, index) => (
+          {content.steps.map((step, index) => (
             <Reveal
               as="li"
               key={step.number}

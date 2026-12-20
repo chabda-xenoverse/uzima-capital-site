@@ -105,14 +105,15 @@
 }
 
 .values__card {
-  padding: 4px 40px 4px 0;
-  border-left: 1px solid var(--color-line);
-  padding-left: 36px;
+  padding-block: 4px;
+  padding-inline-end: 40px;
+  border-inline-start: 1px solid var(--color-line);
+  padding-inline-start: 36px;
 }
 
 .values__card:first-child {
-  border-left: none;
-  padding-left: 0;
+  border-inline-start: none;
+  padding-inline-start: 0;
 }
 
 .values__index {
@@ -161,8 +162,8 @@
   }
 
   .values__card {
-    border-left: none;
-    padding-left: 0;
+    border-inline-start: none;
+    padding-inline-start: 0;
     padding-top: 28px;
     border-top: 1px solid var(--color-line);
   }
