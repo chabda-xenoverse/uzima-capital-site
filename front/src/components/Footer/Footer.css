@@ -65,9 +65,21 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 8px;
+  gap: 8px 24px;
   font-size: 0.82rem;
   color: var(--color-blue-grey);
+}
+
+.site-footer__legal-link {
+  color: var(--color-blue-grey);
+  text-decoration: underline;
+  text-decoration-color: rgba(181, 193, 218, 0.4);
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.site-footer__legal-link:hover {
+  color: var(--color-yellow);
 }
 
 @media (max-width: 640px) {

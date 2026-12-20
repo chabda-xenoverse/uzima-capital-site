@@ -6,6 +6,7 @@ import Deployment from "./pages/Deployment/Deployment.jsx";
 import Presence from "./pages/Presence/Presence.jsx";
 import Investors from "./pages/Investors/Investors.jsx";
 import Contact from "./pages/Contact/Contact.jsx";
+import Privacy from "./pages/Privacy/Privacy.jsx";
 
 export default function App() {
   return (
@@ -17,6 +18,7 @@ export default function App() {
       <Route path="/presence" element={<Presence />} />
       <Route path="/investors" element={<Investors />} />
       <Route path="/contact" element={<Contact />} />
+      <Route path="/privacy" element={<Privacy />} />
     </Routes>
   );
 }

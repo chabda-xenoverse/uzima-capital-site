@@ -36,6 +36,9 @@ export default function Footer() {
       <div className="site-footer__bottom">
         <p>© {year} Uzima Capital Holdings. Tous droits réservés.</p>
         <p>Siège en cours d'installation — Abidjan, Côte d'Ivoire.</p>
+        <Link to="/privacy" className="site-footer__legal-link">
+          Politique de confidentialité
+        </Link>
       </div>
     </footer>
   );
