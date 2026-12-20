@@ -5,6 +5,14 @@ Composant partagé pour animer l'apparition/disparition d'un élément au scroll
 repart à son état initial quand il en sort (pas d'animation "une seule fois").
 C'est ce qui donne l'effet "vivant" en scrollant vers le haut comme vers le bas.
 
+Point connu, confirmé par un audit du site : une capture d'écran, une
+impression PDF, ou un retour en haut de page peut montrer des blocs de
+contenu déjà vus redevenus invisibles, puisqu'ils ne sont plus dans le
+viewport au moment de la capture. Un passage temporaire en mode "une seule
+fois" a été testé puis explicitement écarté par le client — le comportement
+dans les deux sens est voulu, ce compromis est accepté en connaissance de
+cause.
+
 ## Usage
 
 ```jsx

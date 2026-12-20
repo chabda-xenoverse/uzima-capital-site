@@ -4,7 +4,9 @@ import "./Reveal.css";
 /**
  * Anime un élément à l'entrée ET à la sortie du viewport (pas de "once").
  * L'élément repasse à son état initial quand il quitte l'écran, donc le
- * scroll vers le haut rejoue l'animation en sens inverse.
+ * scroll vers le haut rejoue l'animation en sens inverse — comportement
+ * explicitement voulu par le client (confirmé après l'avoir vu désactivé,
+ * voir le README de ce composant).
  */
 export default function Reveal({
   children,
